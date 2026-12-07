@@ -57,27 +57,38 @@ git clone <your-repo-url> .agents/skills/ha-miniapp-creator
 之后直接在对话中向 AI 描述你想做的小程序，例如：
 > “请使用 `HA-miniapp-creator` 技能，帮我设计并开发一个桌面端思维推演小程序，并生成打包和 GitHub Pages 发布配置。”
 
-### 2. 本地 CLI 体检与一键打包
+### 2. 两步式交付输出：先本地单文件使用，再按需分享到 GitHub
 
 依赖环境：**仅需 Python 3.8+ 标准库，零第三方依赖**。
+
+#### 第一步（最直接的输出）：生成 `.miniapp` 单文件包，本地直接加载
 
 ```bash
 # 1. 对小程序目录做静态安全与规范体检
 python scripts/validate_miniapp.py path/to/your-miniapp
 
-# 2. 打包生成 .miniapp，自动同步 icon.sha256 / package.sha256 / size 并归档至 releases/<version>/
+# 2. 打出一个可直接在 Cherry Studio 加载的 .miniapp 单文件包
+python scripts/package_miniapp.py path/to/your-miniapp
+```
+
+生成单个 `<app_name>.miniapp` 文件后，在 Cherry Studio 客户端打开 **小程序 → 添加小程序 → 本地小程序**，直接选择该 `.miniapp` 文件加载即可使用，**无需注册或配置任何远程服务**。
+
+#### 第二步（可选分享）：如果想公开分享，再推到自己的 GitHub
+
+如果你对成品满意、希望分享给别人一键安装或支持后续在线升级：
+
+```bash
+# 生成带 releases/<version>/ 归档与 SHA-256 校验信息的分发包
 python scripts/package_miniapp.py path/to/your-miniapp --release
 
-# 3. 发布前仅校验清单与包内哈希一致性
+# 发布前可再核验一次清单与包内哈希一致性
 python scripts/package_miniapp.py path/to/your-miniapp --check-only
 ```
 
-### 3. 推送到你自己的 GitHub Pages 免费分发
-
 1. 在你自己的 GitHub 账号下新建公开仓库（如 `<your-username>/<repo-name>`）；
-2. 将你的小程序 `index.html`、`icon.png`、`manifest.json` 与 `releases/` 推到仓库根目录；
+2. 将小程序 `index.html`、`icon.png`、`manifest.json` 与 `releases/` 推到仓库根目录；
 3. 在仓库 **Settings → Pages** 开启从 `main` 分支根目录部署；
-4. 在 Cherry Studio 客户端打开 **小程序 → 添加小程序 → 本地小程序 → 从网址安装**，填入你自己的在线清单地址：
+4. 把你的在线清单链接发给朋友（在 Cherry Studio **从网址安装** 填入即可安装与自动更新）：
    ```text
    https://<your-username>.github.io/<repo-name>/manifest.json
    ```

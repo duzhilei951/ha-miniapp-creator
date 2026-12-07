@@ -1,6 +1,8 @@
-# GitHub Pages 免服务全球分发与在线自动更新操作手册
+# 本地交付与 GitHub Pages 分享分发手册
 
-Cherry Studio 支持通过一个公开的 `manifest.json` URL 进行远程安装与增量升级。借助 GitHub Pages，可以做到 0 成本、免运维的免服务（Serverless）全网分发。
+本技能的交付遵循**「先本地用起来，再按需分享」**两步模式：
+- **第一步（本地直接用）**：通过 `python scripts/package_miniapp.py <app_dir>` 输出一个 `<app_name>.miniapp` 单文件包，用户在 Cherry Studio 中直接选择加载文件即可使用，不需要任何 GitHub 配置；
+- **第二步（公开分享）**：当用户希望把作品分享给他人并支持在线自动升级时，再按本手册推送到自己的 GitHub 仓库并开启 GitHub Pages，实现 0 成本、免运维的全球分发。
 
 ---
 

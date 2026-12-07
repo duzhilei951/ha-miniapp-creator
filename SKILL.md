@@ -45,24 +45,43 @@ Cherry Studio 小程序运行于 Electron 沙箱内，通过全局注入的 `win
 
 ---
 
-### 阶段三：端到端搭建与交付输出
+### 阶段三：端到端搭建与两步交付输出
 
-协助用户一步步生成全部源码并完成打包：
+协助用户生成全部源码并按**「先本地用起来，再决定要不要公开分享」**的两步输出交付：
 
+#### 1. 源码生成与静态合规体检（前置准备）
 1. **生成 `manifest.json`**：严格遵照反向域名 ID、多语言对象规范。
 2. **生成单文件 `index.html`**：直接输出完整内联源码。
-3. **提供 256x256 图标设计建议**。
+3. **提供 256x256 图标设计建议**（可选，推荐 ≤30KB PNG）。
 4. **运行静态合规体检**：
    ```bash
    python scripts/validate_miniapp.py <app_dir>
    ```
-5. **执行一键打包与安全哈希同步**：
+
+#### 2. 输出第一步（必达）：直接打出一个可加载的 `.miniapp` 单文件包
+> **目标**：让用户不用折腾 GitHub、服务器或任何复杂配置，拿到**一个文件**就能在自己电脑的 Cherry Studio 里直接装上运行。
+
+执行基础打包命令：
+```bash
+python scripts/package_miniapp.py <app_dir>
+```
+*该脚本将自动打出扁平单文件 `<app_name>.miniapp`（确保根层直出 `manifest.json` 与 `index.html`，杜绝多层嵌套或白屏），并同步算好 `icon.sha256` 与包指纹。*
+
+交付话术指导用户本地加载：
+> “你的小程序已经打包成一个单文件 `<app_name>.miniapp`。打开 Cherry Studio → **小程序 → 添加小程序 → 本地小程序**，直接选择加载这个 `.miniapp` 文件就能在本地立刻使用。”
+
+#### 3. 输出第二步（可选进阶）：有志分享时，再引导推到自己的 GitHub
+> **目标**：当用户用顺手后想把作品分享给朋友、团队或全网，再引导其上传到自己的 GitHub 仓库开启 Pages，变成可一键在线安装、可自动升级的公开链接。
+
+当用户表达“我想分享给别人”时，引导执行以下三步：
+1. **带发布归档重新打包**：
    ```bash
    python scripts/package_miniapp.py <app_dir> --release
    ```
-   *该脚本将自动打出扁平 `.miniapp`，计算实际 SHA-256 和字节大小并反填进 `manifest.json`，杜绝客户端更新时报 `Package hash mismatch` 错误。*
-6. **免服务分发交付（GitHub Pages）**：指导用户推送至 GitHub 开启 Pages，生成用户一键安装 URL：
-   `https://<username>.github.io/<repo>/manifest.json`
+   *自动生成 `releases/<version>/<app_name>.miniapp`，并将真实 `sha256`、`size` 与在线地址反填进外层 `manifest.json`，彻底杜绝 `Package hash mismatch` 报错。*
+2. **推送到用户自己的 GitHub 仓库**：将 `index.html`、`icon.png`、`manifest.json` 与 `releases/` 推入用户自己的公开仓库（详见 `references/free_distribution_guide.md`）。
+3. **开启 GitHub Pages 生成分享链接**：在仓库 **Settings → Pages** 选择 `main` 分支根目录，即可得到所有人都能一键安装的分享地址：
+   `https://<your-username>.github.io/<repo-name>/manifest.json`
 
 ---
 
