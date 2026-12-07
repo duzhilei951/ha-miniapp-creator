@@ -1,0 +1,33 @@
+{
+  "id": "com.developer.demoapp",
+  "name": {
+    "zh_CN": "演示微应用",
+    "en_US": "Demo MiniApp"
+  },
+  "version": "1.0.0",
+  "description": {
+    "zh_CN": "基于 Cherry Studio 平台打造的专业富交互微应用",
+    "en_US": "Professional rich-interactive miniapp powered by Cherry Studio"
+  },
+  "author": {
+    "name": "Developer",
+    "url": "https://github.com/developer"
+  },
+  "entry": "index.html",
+  "icon": {
+    "path": "icon.png",
+    "sha256": ""
+  },
+  "permissions": [
+    "ai.chat",
+    "storage.*",
+    "clipboard.write"
+  ],
+  "network": [],
+  "package": {
+    "url": "https://developer.github.io/demoapp/releases/1.0.0/demoapp.miniapp",
+    "iconUrl": "https://developer.github.io/demoapp/icon.png",
+    "sha256": "",
+    "size": 0
+  }
+}

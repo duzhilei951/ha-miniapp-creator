@@ -1,0 +1,32 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local workspace asset card
+_收藏卡.md
+
+# Credentials & local secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*credentials*
+.git-credentials
+
+# Build / QA / Python caches
+dist/
+releases/
+*.miniapp
+*.zip
+*.log
+__pycache__/
+*.pyc
+.temp/
